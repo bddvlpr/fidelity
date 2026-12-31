@@ -2,6 +2,7 @@
   pkgs,
   config,
   inputs,
+  lib,
   ...
 }:
 {
@@ -32,7 +33,7 @@
     };
 
     jellyfin.enable = true;
-    jellyseerr.enable = true;
+    seerr.enable = true;
 
     transmission = {
       enable = true;
@@ -53,6 +54,12 @@
     bazarr.enable = true;
     sonarr.enable = true;
     radarr.enable = true;
+    lidarr.enable = true;
+  };
+
+  vpnNamespaces.wg = {
+    # portMappings = lib.mkForce [ ];
+    openVPNPorts = lib.mkForce [ ];
   };
 
   services.nginx.virtualHosts."media.bddvlpr.cloud" = {

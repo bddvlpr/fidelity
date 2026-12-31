@@ -9,9 +9,6 @@
     "nextcloud/smtpport" = { };
     "nextcloud/smtpname" = { };
     "nextcloud/smtppassword" = { };
-    "nextcloud/adminpass" = {
-      owner = "nextcloud";
-    };
   };
   sops.templates."nextcloud-secrets.json" = {
     owner = "nextcloud";
@@ -36,7 +33,7 @@
   services.nextcloud = {
     enable = true;
     hostName = "cloud.bddvlpr.com";
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
 
     https = true;
     database.createLocally = true;
@@ -44,11 +41,7 @@
 
     phpOptions."opcache.interned_strings_buffer" = "16";
 
-    config = {
-      dbtype = "pgsql";
-      adminuser = "bddvlpr";
-      adminpassFile = config.sops.secrets."nextcloud/adminpass".path;
-    };
+    config.dbtype = "pgsql";
 
     secretFile = config.sops.templates."nextcloud-secrets.json".path;
 

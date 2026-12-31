@@ -2,9 +2,10 @@
 {
   imports = [
     inputs.srvos.nixosModules.mixins-terminfo
-    ./actual
+    # ./actual
     ./arr
     ./grafana
+    ./navidrome
     ./nextcloud
   ];
 
